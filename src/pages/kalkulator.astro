@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Kalkulator from '../components/tools/Kalkulator';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Kalkulator Estimasi Biaya UPVC Gratis — UpvcPro Indonesia"
+  description="Hitung estimasi biaya pasang UPVC untuk rumah atau bangunan Anda secara gratis. Transparan, tanpa komitmen."
+>
+  <div class="page-hero">
+    <div class="container page-hero__inner">
+      <span class="page-hero__label">Tools Gratis</span>
+      <h1 class="page-hero__title">Kalkulator Estimasi Biaya</h1>
+      <p class="page-hero__sub">
+        Hitung perkiraan biaya UPVC untuk proyek Anda. Tambah setiap bukaan,
+        pilih lokasi, dan dapatkan estimasi instan.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container kalk-page">
+      <div class="kalk-page__tool">
+        <Kalkulator waNumber={site.wa} client:load />
+      </div>
+
+      <aside class="kalk-page__info">
+        <div class="kalk-info-card">
+          <h2 class="kalk-info-card__title">Cara Membaca Estimasi</h2>
+          <ul class="kalk-info-card__list">
+            <li>Harga dihitung berdasarkan luas area (lebar × tinggi)</li>
+            <li>Multiplier bangunan komersial lebih tinggi karena spesifikasi fitting</li>
+            <li>Jasa instalasi 22% sudah termasuk bongkar pasang</li>
+            <li>Estimasi bisa berbeda ±15% dari harga final setelah survey</li>
+          </ul>
+        </div>
+
+        <div class="kalk-info-card">
+          <h2 class="kalk-info-card__title">Setelah Estimasi</h2>
+          <p class="kalk-info-card__text">
+            Estimasi ini hanya gambaran awal. Untuk harga pasti, tim kami akan
+            datang ke lokasi, ukur aktual, dan berikan RAB tertulis — gratis,
+            tanpa komitmen apapun.
+          </p>
+          <a href="/konsultasi" class="kalk-info-card__link">
+            Jadwalkan survey gratis →
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background: var(--primary);
+    padding: 56px 0 48px;
+  }
+
+  .page-hero__inner {
+    text-align: center;
+  }
+
+  .page-hero__label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .page-hero__title {
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  .page-hero__sub {
+    color: var(--accent-light);
+    font-size: 1rem;
+    max-width: 520px;
+    margin-inline: auto;
+    line-height: 1.7;
+  }
+
+  .kalk-page {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .kalk-info-card {
+    background: var(--bg);
+    border-radius: var(--r-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .kalk-info-card + .kalk-info-card {
+    margin-top: 16px;
+  }
+
+  .kalk-info-card__title {
+    font-size: 0.88rem;
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .kalk-info-card__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: disc;
+    padding-left: 18px;
+  }
+
+  .kalk-info-card__list li {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .kalk-info-card__text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .kalk-info-card__link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--brand);
+    transition: color var(--transition);
+  }
+
+  .kalk-info-card__link:hover {
+    color: var(--primary);
+  }
+
+  @media (min-width: 900px) {
+    .kalk-page {
+      grid-template-columns: 1fr 320px;
+    }
+  }
+</style>

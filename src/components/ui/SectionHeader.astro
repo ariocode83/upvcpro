@@ -1,0 +1,49 @@
+---
+interface Props {
+  label?: string;
+  title: string;
+  subtitle?: string;
+  align?: 'left' | 'center';
+}
+
+const { label, title, subtitle, align = 'center' } = Astro.props;
+---
+
+<div class:list={['section-header', `section-header--${align}`]}>
+  {label && <p class="section-header__label">{label}</p>}
+  <h2 class="section-header__title">{title}</h2>
+  {subtitle && <p class="section-header__subtitle">{subtitle}</p>}
+</div>
+
+<style>
+  .section-header {
+    margin-bottom: 40px;
+  }
+
+  .section-header--center { text-align: center; }
+  .section-header--left   { text-align: left; }
+
+  .section-header__label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--brand);
+    margin-bottom: 8px;
+  }
+
+  .section-header__title {
+    color: var(--primary);
+    margin-bottom: 12px;
+  }
+
+  .section-header__subtitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 560px;
+  }
+
+  .section-header--center .section-header__subtitle {
+    margin-inline: auto;
+  }
+</style>

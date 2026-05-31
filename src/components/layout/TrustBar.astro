@@ -1,0 +1,65 @@
+---
+---
+
+<div class="trustbar">
+  <div class="container trustbar__inner">
+    <span class="trustbar__item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <polyline points="9 12 11 14 15 10"/>
+      </svg>
+      Garansi 10 tahun tertulis*
+    </span>
+
+    <span class="trustbar__item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      Survey & RAB gratis ke lokasi
+    </span>
+
+    <span class="trustbar__item trustbar__item--hide-mobile">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </svg>
+      4.9 ★ Google (per Mei 2025) · 500+ proyek
+    </span>
+  </div>
+</div>
+
+<style>
+  .trustbar {
+    background: var(--primary-dark);
+    padding: 7px 0;
+  }
+
+  .trustbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .trustbar__item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--accent-light);
+    white-space: nowrap;
+  }
+
+  .trustbar__item svg {
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+
+  @media (max-width: 599px) {
+    .trustbar__item--hide-mobile {
+      display: none;
+    }
+  }
+</style>

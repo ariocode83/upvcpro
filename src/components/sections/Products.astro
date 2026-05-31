@@ -1,0 +1,162 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const products = [
+  {
+    icon: '🚪',
+    name: 'Pintu UPVC',
+    types: ['Swing', 'Sliding', 'Folding', 'Panel'],
+    priceFrom: 900000,
+    desc: 'Kokoh, kedap suara, dan tahan cuaca ekstrem Indonesia.',
+  },
+  {
+    icon: '🪟',
+    name: 'Jendela UPVC',
+    types: ['Casement', 'Awning', 'Sliding', 'Fixed'],
+    priceFrom: 450000,
+    desc: 'Insulasi termal optimal, mengurangi panas masuk hingga 40%.',
+  },
+  {
+    icon: '🏗️',
+    name: 'Partisi UPVC',
+    types: ['Panel', 'Kaca', 'Kombinasi'],
+    priceFrom: 850000,
+    desc: 'Pembatas ruang estetis tanpa beban struktural berlebih.',
+  },
+  {
+    icon: '☂️',
+    name: 'Kanopi UPVC',
+    types: ['Flat', 'Miring', 'Polycarbonate'],
+    priceFrom: 700000,
+    desc: 'Pelindung teras & carport yang ringan dan anti karat.',
+  },
+];
+
+function formatPrice(n: number) {
+  return `Rp ${(n / 1000).toFixed(0)} rb`;
+}
+---
+
+<section class="section" id="produk">
+  <div class="container">
+    <SectionHeader
+      label="Produk Kami"
+      title="Solusi UPVC untuk Setiap Kebutuhan"
+      subtitle="Semua produk difabrikasi di bengkel kami dengan toleransi ±1 mm."
+    />
+
+    <div class="products__grid">
+      {products.map(({ icon, name, types, priceFrom, desc }) => (
+        <div class="product-card">
+          <div class="product-card__icon">{icon}</div>
+          <h3 class="product-card__name">{name}</h3>
+          <p class="product-card__desc">{desc}</p>
+          <div class="product-card__types">
+            {types.map(t => <span class="product-card__type">{t}</span>)}
+          </div>
+          <div class="product-card__footer">
+            <span class="product-card__price">
+              mulai <strong>{formatPrice(priceFrom)}</strong>
+            </span>
+            <a href="/kalkulator" class="product-card__cta">Hitung Estimasi</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .products__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .product-card {
+    background: var(--white);
+    border: 1px solid var(--light);
+    border-radius: var(--r-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--transition), transform var(--transition);
+  }
+
+  .product-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .product-card__icon {
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .product-card__name {
+    font-size: 1rem;
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .product-card__desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .product-card__types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .product-card__type {
+    padding: 3px 10px;
+    background: var(--bg);
+    color: var(--brand);
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .product-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--light);
+  }
+
+  .product-card__price {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .product-card__price strong {
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  .product-card__cta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--brand);
+    transition: color var(--transition);
+  }
+
+  .product-card__cta:hover {
+    color: var(--primary);
+  }
+
+  @media (min-width: 600px) {
+    .products__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1100px) {
+    .products__grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

@@ -1,0 +1,255 @@
+---
+import { site } from '../../data/site';
+
+const navLinks = [
+  { label: 'Produk',     href: '/#produk' },
+  { label: 'Layanan',    href: '/#layanan' },
+  { label: 'Portofolio', href: '/portofolio' },
+  { label: 'Kalkulator', href: '/kalkulator' },
+  { label: 'Blog',       href: '/blog' },
+  { label: 'Tentang',    href: '/tentang' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="navbar">
+  <div class="container navbar__inner">
+    <!-- Logo -->
+    <a href="/" class="navbar__logo" aria-label={site.name}>
+      <span class="navbar__logo-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <path d="M3 9h18M9 21V9"/>
+        </svg>
+      </span>
+      <span class="navbar__logo-text">
+        <span class="navbar__logo-name">{site.name}</span>
+        <span class="navbar__logo-sub">{site.tagline}</span>
+      </span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="navbar__nav" aria-label="Menu utama">
+      {navLinks.map(({ label, href }) => (
+        <a
+          href={href}
+          class:list={['navbar__link', currentPath === href && 'navbar__link--active']}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- CTA -->
+    <a href="/kalkulator" class="navbar__cta">Estimasi Biaya</a>
+
+    <!-- Hamburger -->
+    <button
+      class="navbar__hamburger"
+      aria-label="Buka menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      id="hamburger-btn"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="navbar__mobile" id="mobile-menu" aria-hidden="true">
+    <nav aria-label="Menu mobile">
+      {navLinks.map(({ label, href }) => (
+        <a href={href} class="navbar__mobile-link">{label}</a>
+      ))}
+      <a href="/kalkulator" class="navbar__mobile-cta">Estimasi Biaya</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('hamburger-btn');
+  const menu = document.getElementById('mobile-menu');
+
+  btn?.addEventListener('click', () => {
+    const isOpen = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!isOpen));
+    btn.setAttribute('aria-label', isOpen ? 'Buka menu' : 'Tutup menu');
+    menu?.setAttribute('aria-hidden', String(isOpen));
+    menu?.classList.toggle('navbar__mobile--open', !isOpen);
+    btn.classList.toggle('navbar__hamburger--open', !isOpen);
+  });
+</script>
+
+<style>
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--primary);
+    box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  }
+
+  .navbar__inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 64px;
+  }
+
+  /* Logo */
+  .navbar__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .navbar__logo-icon {
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+  }
+
+  .navbar__logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .navbar__logo-name {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    color: var(--white);
+  }
+
+  .navbar__logo-sub {
+    font-size: 0.62rem;
+    color: var(--accent-light);
+    font-weight: 500;
+    letter-spacing: .01em;
+  }
+
+  /* Desktop nav */
+  .navbar__nav {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  .navbar__link {
+    padding: 6px 12px;
+    border-radius: var(--r-sm);
+    color: var(--accent-light);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color var(--transition), background var(--transition);
+  }
+
+  .navbar__link:hover,
+  .navbar__link--active {
+    color: var(--white);
+    background: rgba(255,255,255,.08);
+  }
+
+  /* CTA */
+  .navbar__cta {
+    display: none;
+    margin-left: 8px;
+    padding: 8px 16px;
+    background: var(--accent);
+    color: var(--primary);
+    border-radius: var(--r-md);
+    font-size: 0.83rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background var(--transition), transform var(--transition);
+  }
+
+  .navbar__cta:hover {
+    background: var(--accent-light);
+    color: var(--primary);
+    transform: translateY(-1px);
+  }
+
+  /* Hamburger */
+  .navbar__hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    margin-left: auto;
+    width: 36px;
+    height: 36px;
+    padding: 4px;
+    border-radius: var(--r-sm);
+    transition: background var(--transition);
+  }
+
+  .navbar__hamburger:hover {
+    background: rgba(255,255,255,.08);
+  }
+
+  .navbar__hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--accent-light);
+    border-radius: 2px;
+    transition: transform .2s ease, opacity .2s ease;
+    transform-origin: center;
+  }
+
+  .navbar__hamburger--open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .navbar__hamburger--open span:nth-child(2) { opacity: 0; }
+  .navbar__hamburger--open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Mobile menu */
+  .navbar__mobile {
+    display: none;
+    flex-direction: column;
+    background: var(--primary-dark);
+    padding: 12px 0 20px;
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
+
+  .navbar__mobile--open {
+    display: flex;
+  }
+
+  .navbar__mobile-link {
+    padding: 12px 24px;
+    color: var(--accent-light);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color var(--transition), background var(--transition);
+  }
+
+  .navbar__mobile-link:hover {
+    color: var(--white);
+    background: rgba(255,255,255,.06);
+  }
+
+  .navbar__mobile-cta {
+    display: block;
+    margin: 12px 24px 0;
+    padding: 11px 16px;
+    background: var(--accent);
+    color: var(--primary);
+    border-radius: var(--r-md);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  @media (min-width: 900px) {
+    .navbar__nav  { display: flex; }
+    .navbar__cta  { display: block; }
+    .navbar__hamburger { display: none; }
+  }
+</style>

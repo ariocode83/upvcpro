@@ -1,0 +1,129 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const steps = [
+  {
+    num: '01',
+    title: 'Ceritakan Kebutuhan',
+    desc: 'Chat WhatsApp atau isi form konsultasi. Tidak ada pertanyaan yang salah.',
+  },
+  {
+    num: '02',
+    title: 'Survey Gratis ke Lokasi',
+    desc: 'Tim kami datang ukur sendiri. Gratis, tanpa syarat, tanpa komitmen.',
+  },
+  {
+    num: '03',
+    title: 'Terima RAB Tertulis',
+    desc: 'Estimasi biaya transparan per item. Anda tahu persis yang akan dibayar.',
+  },
+  {
+    num: '04',
+    title: 'Fabrikasi & Pasang',
+    desc: 'Proses produksi ±21 hari kerja. Instalasi rapi oleh tim terlatih kami.',
+  },
+];
+---
+
+<section class="section">
+  <div class="container">
+    <SectionHeader
+      label="Cara Kerja"
+      title="Dari Konsultasi ke Pemasangan"
+      subtitle="Proses yang jelas di setiap tahap — tidak ada biaya tersembunyi."
+    />
+
+    <div class="process__steps">
+      {steps.map(({ num, title, desc }, i) => (
+        <div class="process__step">
+          <div class="process__num">{num}</div>
+          {i < steps.length - 1 && <div class="process__line" aria-hidden="true" />}
+          <div class="process__content">
+            <h3 class="process__title">{title}</h3>
+            <p class="process__desc">{desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .process__steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    position: relative;
+  }
+
+  .process__step {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    position: relative;
+  }
+
+  .process__num {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+
+  .process__content {
+    padding-top: 10px;
+  }
+
+  .process__title {
+    font-size: 0.95rem;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .process__desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .process__line {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .process__steps {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .process__step {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 16px;
+    }
+
+    .process__step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 24px;
+      left: calc(50% + 28px);
+      width: calc(100% - 56px);
+      height: 2px;
+      background: var(--light);
+    }
+
+    .process__content {
+      padding-top: 16px;
+    }
+  }
+</style>

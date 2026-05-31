@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const items = await getCollection('portofolio');
+const sorted = items.sort((a, b) => b.data.completedDate.getTime() - a.data.completedDate.getTime());
+---
+
+<BaseLayout
+  title="Portofolio Proyek UPVC — UpvcPro Indonesia"
+  description="Lihat hasil nyata 500+ proyek pemasangan pintu jendela UPVC kami. Foto before & after."
+>
+  <div class="page-hero">
+    <div class="container page-hero__inner">
+      <span class="page-hero__label">Portofolio</span>
+      <h1 class="page-hero__title">Hasil Nyata, Bukan Janji</h1>
+      <p class="page-hero__sub">
+        500+ proyek selesai di Jabodetabek dan sekitarnya.
+        Foto aktual, bukan render.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="porto-grid">
+        {sorted.map(item => (
+          <div class="porto-card">
+            <div class="porto-card__image" aria-label={item.data.title}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M3 9h18M9 21V9"/>
+              </svg>
+            </div>
+            <div class="porto-card__body">
+              <div class="porto-card__meta-row">
+                <span class="porto-card__cat">{item.data.category}</span>
+                <span class="porto-card__date">
+                  {item.data.completedDate.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })}
+                </span>
+              </div>
+              <h2 class="porto-card__title">{item.data.title}</h2>
+              <p class="porto-card__loc">📍 {item.data.location}</p>
+              <div class="porto-card__tags">
+                {item.data.productTypes.map(t => (
+                  <span class="porto-card__tag">{t}</span>
+                ))}
+              </div>
+              <p class="porto-card__bukaan">{item.data.bukaanCount} bukaan dipasang</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background: var(--primary);
+    padding: 56px 0 48px;
+  }
+  .page-hero__inner { text-align: center; }
+  .page-hero__label {
+    display: inline-block; font-size: 0.72rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .08em;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .page-hero__title { color: var(--white); margin-bottom: 14px; }
+  .page-hero__sub {
+    color: var(--accent-light); font-size: 1rem;
+    max-width: 480px; margin-inline: auto; line-height: 1.7;
+  }
+
+  .porto-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .porto-card {
+    background: var(--white);
+    border: 1px solid var(--light);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--transition), transform var(--transition);
+  }
+  .porto-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+  .porto-card__image {
+    width: 100%; aspect-ratio: 16/9;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--brand);
+  }
+
+  .porto-card__body { padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+
+  .porto-card__meta-row {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .porto-card__cat {
+    font-size: 0.68rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .06em;
+    color: var(--brand); background: var(--light);
+    padding: 3px 10px; border-radius: 50px;
+  }
+
+  .porto-card__date { font-size: 0.72rem; color: var(--text-subtle); }
+
+  .porto-card__title { font-size: 1rem; color: var(--primary); font-weight: 600; }
+
+  .porto-card__loc { font-size: 0.82rem; color: var(--text-muted); }
+
+  .porto-card__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .porto-card__tag {
+    padding: 2px 9px; background: var(--bg);
+    color: var(--text-muted); border-radius: 50px; font-size: 0.72rem;
+  }
+
+  .porto-card__bukaan {
+    font-size: 0.78rem; color: var(--text-subtle);
+    padding-top: 8px; border-top: 1px solid var(--light);
+  }
+
+  @media (min-width: 600px) { .porto-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .porto-grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

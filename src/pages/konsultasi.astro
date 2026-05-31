@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, waLinks } from '../data/site';
+---
+
+<BaseLayout
+  title="Konsultasi Gratis UPVC — UpvcPro Indonesia"
+  description="Ceritakan kebutuhan Anda. Survey gratis, estimasi tertulis, tanpa komitmen."
+>
+  <div class="page-hero">
+    <div class="container page-hero__inner">
+      <span class="page-hero__label">Konsultasi Gratis</span>
+      <h1 class="page-hero__title">Ceritakan Kebutuhan Anda</h1>
+      <p class="page-hero__sub">
+        Tidak ada komitmen di awal. Kami datang ukur, beri estimasi tertulis,
+        dan Anda bebas memutuskan tanpa tekanan apapun.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container konsul">
+
+      <!-- Trust items -->
+      <div class="konsul__trust">
+        {[
+          { icon: '✓', label: 'Tidak ada komitmen di awal' },
+          { icon: '✓', label: 'Survey & RAB 100% gratis' },
+          { icon: '✓', label: 'Respon dalam 1 jam kerja' },
+        ].map(({ icon, label }) => (
+          <div class="konsul__trust-item">
+            <span class="konsul__trust-icon">{icon}</span>
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
+
+      <!-- Options -->
+      <div class="konsul__options">
+        <!-- WhatsApp (primary) -->
+        <div class="konsul__option konsul__option--primary">
+          <h2 class="konsul__option-title">Chat WhatsApp</h2>
+          <p class="konsul__option-desc">
+            Cara tercepat. Ceritakan kebutuhan Anda, tim kami akan
+            merespons dalam 1 jam kerja dan jadwalkan kunjungan survey.
+          </p>
+          <a href={waLinks.homepage} target="_blank" rel="noopener noreferrer" class="konsul__wa-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Ceritakan Proyek Anda — 2 menit
+          </a>
+          <p class="konsul__option-note">
+            Pesan sudah pre-filled. Tinggal kirim, atau edit sesuai kebutuhan.
+          </p>
+        </div>
+
+        <!-- Email -->
+        <div class="konsul__option">
+          <h2 class="konsul__option-title">Email</h2>
+          <p class="konsul__option-desc">
+            Lebih suka komunikasi via email? Kirim detail kebutuhan
+            Anda ke alamat di bawah. Kami balas dalam 1 hari kerja.
+          </p>
+          <a href={`mailto:${site.email}?subject=Konsultasi%20UPVC%20Gratis`} class="konsul__email-btn">
+            {site.email}
+          </a>
+        </div>
+      </div>
+
+      <!-- Process reminder -->
+      <div class="konsul__process">
+        <h2 class="konsul__process-title">Yang Akan Terjadi Setelah Anda Menghubungi</h2>
+        <ol class="konsul__process-list">
+          <li>Tim kami merespons dalam <strong>1 jam kerja</strong></li>
+          <li>Kami jadwalkan kunjungan survey ke lokasi Anda — <strong>gratis</strong></li>
+          <li>Setelah ukur, kami kirim <strong>RAB tertulis</strong> dalam 1–2 hari</li>
+          <li>Anda bebas memutuskan — <strong>tanpa tekanan apapun</strong></li>
+        </ol>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { background: var(--primary); padding: 56px 0 48px; }
+  .page-hero__inner { text-align: center; }
+  .page-hero__label {
+    display: inline-block; font-size: 0.72rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .08em;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .page-hero__title { color: var(--white); margin-bottom: 14px; }
+  .page-hero__sub {
+    color: var(--accent-light); font-size: 1rem;
+    max-width: 520px; margin-inline: auto; line-height: 1.7;
+  }
+
+  .konsul { display: flex; flex-direction: column; gap: 40px; }
+
+  /* Trust */
+  .konsul__trust {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    padding: 20px 24px; background: var(--bg); border-radius: var(--r-lg);
+  }
+  .konsul__trust-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.88rem; font-weight: 500; color: var(--text-muted);
+  }
+  .konsul__trust-icon { color: var(--success); font-weight: 700; }
+
+  /* Options */
+  .konsul__options { display: grid; grid-template-columns: 1fr; gap: 20px; }
+
+  .konsul__option {
+    background: var(--white); border: 1.5px solid var(--light);
+    border-radius: var(--r-lg); padding: 28px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .konsul__option--primary {
+    border-color: var(--brand); background: var(--bg);
+  }
+
+  .konsul__option-title { font-size: 1rem; color: var(--primary); }
+  .konsul__option-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+
+  .konsul__wa-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 13px 24px; background: #25D366; color: var(--white);
+    border-radius: var(--r-md); font-weight: 600; font-size: 0.92rem;
+    transition: all var(--transition);
+  }
+  .konsul__wa-btn:hover { background: #1ebe5d; color: var(--white); transform: translateY(-1px); }
+
+  .konsul__option-note { font-size: 0.75rem; color: var(--text-subtle); }
+
+  .konsul__email-btn {
+    display: inline-block; padding: 11px 20px;
+    border: 1.5px solid var(--primary); color: var(--primary);
+    border-radius: var(--r-md); font-weight: 600; font-size: 0.9rem;
+    transition: all var(--transition);
+  }
+  .konsul__email-btn:hover { background: var(--primary); color: var(--white); }
+
+  /* Process */
+  .konsul__process {
+    background: var(--bg); border-radius: var(--r-lg); padding: 28px;
+  }
+  .konsul__process-title { font-size: 1rem; color: var(--primary); margin-bottom: 16px; }
+  .konsul__process-list {
+    display: flex; flex-direction: column; gap: 12px;
+    list-style: decimal; padding-left: 20px;
+  }
+  .konsul__process-list li {
+    font-size: 0.88rem; color: var(--text-muted); line-height: 1.65;
+  }
+  .konsul__process-list strong { color: var(--primary); }
+
+  @media (min-width: 900px) {
+    .konsul__options { grid-template-columns: 3fr 2fr; }
+    .konsul__trust { justify-content: center; }
+  }
+</style>

@@ -1,0 +1,153 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const posts = [
+  {
+    slug: 'upvc-vs-aluminium',
+    cat: 'Panduan',
+    title: 'UPVC vs Aluminium: Mana yang Lebih Baik untuk Rumah Anda?',
+    desc: 'Perbandingan jujur dari segi harga, ketahanan, insulasi, dan perawatan jangka panjang.',
+    readTime: '8 menit baca',
+  },
+  {
+    slug: 'harga-upvc-per-meter',
+    cat: 'Harga',
+    title: 'Berapa Harga UPVC Per Meter di 2025? Panduan Lengkap',
+    desc: 'Kisaran harga terbaru untuk pintu, jendela, dan partisi UPVC di Jabodetabek.',
+    readTime: '6 menit baca',
+  },
+  {
+    slug: 'tips-sebelum-beli-upvc',
+    cat: 'Tips',
+    title: '7 Hal yang Harus Dicek Sebelum Beli UPVC',
+    desc: 'Jangan sampai menyesal. Ini checklist dari pengalaman 500+ proyek kami.',
+    readTime: '5 menit baca',
+  },
+];
+---
+
+<section class="section section-alt">
+  <div class="container">
+    <SectionHeader
+      label="Blog & Panduan"
+      title="Baca Dulu Sebelum Beli"
+      subtitle="Kami percaya pembeli yang paham adalah pelanggan terbaik."
+    />
+
+    <div class="blog__grid">
+      {posts.map(({ slug, cat, title, desc, readTime }) => (
+        <a href={`/blog/${slug}`} class="blog-card">
+          <div class="blog-card__image" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <div class="blog-card__body">
+            <span class="blog-card__cat">{cat}</span>
+            <h3 class="blog-card__title">{title}</h3>
+            <p class="blog-card__desc">{desc}</p>
+            <span class="blog-card__time">{readTime}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="blog__cta">
+      <a href="/blog" class="blog__cta-link">Lihat semua artikel →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .blog__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .blog-card {
+    background: var(--white);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow var(--transition), transform var(--transition);
+    text-decoration: none;
+  }
+
+  .blog-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .blog-card__image {
+    padding: 32px;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand);
+  }
+
+  .blog-card__body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .blog-card__cat {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--brand);
+  }
+
+  .blog-card__title {
+    font-size: 0.9rem;
+    color: var(--primary);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .blog-card__desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .blog-card__time {
+    font-size: 0.72rem;
+    color: var(--text-subtle);
+    padding-top: 8px;
+    border-top: 1px solid var(--light);
+  }
+
+  .blog__cta {
+    text-align: center;
+    margin-top: 32px;
+  }
+
+  .blog__cta-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--brand);
+    transition: color var(--transition);
+  }
+
+  .blog__cta-link:hover {
+    color: var(--primary);
+  }
+
+  @media (min-width: 900px) {
+    .blog__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

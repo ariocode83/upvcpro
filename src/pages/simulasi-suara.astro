@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SimulasiSuara from '../components/tools/SimulasiSuara';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Simulasi Peredaman Suara UPVC — UpvcPro Indonesia"
+  description="Lihat seberapa efektif UPVC meredam kebisingan dibanding kayu dan aluminium. Simulasi interaktif gratis."
+>
+  <div class="page-hero">
+    <div class="container page-hero__inner">
+      <span class="page-hero__label">Simulasi Interaktif</span>
+      <h1 class="page-hero__title">Simulasi Peredaman Suara</h1>
+      <p class="page-hero__sub">
+        Masukkan tingkat kebisingan di sekitar rumah Anda dan lihat
+        seberapa efektif UPVC meredam suara dibanding material lain.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container sim-page">
+      <div class="sim-page__tool">
+        <SimulasiSuara waNumber={site.wa} client:load />
+      </div>
+
+      <aside class="sim-page__info">
+        <div class="sim-info-card">
+          <h2 class="sim-info-card__title">Referensi Tingkat Kebisingan</h2>
+          <ul class="sim-info-card__list">
+            <li><span class="db-tag db-tag--ok">30 dB</span> Berbisik</li>
+            <li><span class="db-tag db-tag--ok">40 dB</span> Perpustakaan</li>
+            <li><span class="db-tag db-tag--warn">60 dB</span> Obrolan normal</li>
+            <li><span class="db-tag db-tag--hot">75 dB</span> Jalan raya ramai</li>
+            <li><span class="db-tag db-tag--danger">90 dB</span> Kereta api</li>
+            <li><span class="db-tag db-tag--danger">100 dB</span> Konser musik</li>
+          </ul>
+        </div>
+
+        <div class="sim-info-card">
+          <h2 class="sim-info-card__title">Catatan Teknis</h2>
+          <p class="sim-info-card__text">
+            Nilai peredaman (dB) di atas adalah nilai tipikal dalam kondisi
+            laboratorium. Hasil aktual bergantung pada kualitas pemasangan,
+            kondisi dinding, dan sumber kebisingan spesifik.
+          </p>
+          <p class="sim-info-card__text" style="margin-top: 8px;">
+            Untuk rumah di pinggir jalan raya, kami rekomendasikan minimal
+            kaca 6mm. Double glazing 8mm untuk kondisi sangat bising.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background: var(--primary);
+    padding: 56px 0 48px;
+  }
+
+  .page-hero__inner { text-align: center; }
+
+  .page-hero__label {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .08em;
+    color: var(--accent); margin-bottom: 12px;
+  }
+
+  .page-hero__title { color: var(--white); margin-bottom: 14px; }
+
+  .page-hero__sub {
+    color: var(--accent-light); font-size: 1rem;
+    max-width: 520px; margin-inline: auto; line-height: 1.7;
+  }
+
+  .sim-page {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .sim-info-card {
+    background: var(--bg);
+    border-radius: var(--r-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sim-info-card + .sim-info-card { margin-top: 16px; }
+
+  .sim-info-card__title {
+    font-size: 0.88rem; color: var(--primary); font-weight: 600;
+  }
+
+  .sim-info-card__list {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+
+  .sim-info-card__list li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.83rem; color: var(--text-muted);
+  }
+
+  .db-tag {
+    display: inline-block; padding: 2px 8px;
+    border-radius: 4px; font-size: 0.7rem; font-weight: 700;
+    font-family: monospace; flex-shrink: 0;
+  }
+
+  .db-tag--ok     { background: #dcfce7; color: #0F6E56; }
+  .db-tag--warn   { background: #fef9c3; color: #BA7517; }
+  .db-tag--hot    { background: #ffedd5; color: #D85A30; }
+  .db-tag--danger { background: #fee2e2; color: #A32D2D; }
+
+  .sim-info-card__text {
+    font-size: 0.83rem; color: var(--text-muted); line-height: 1.65;
+  }
+
+  @media (min-width: 900px) {
+    .sim-page { grid-template-columns: 1fr 300px; }
+  }
+</style>

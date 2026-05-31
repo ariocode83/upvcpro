@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, waLinks } from '../data/site';
+---
+
+<BaseLayout
+  title="Tentang Kami — UpvcPro Indonesia"
+  description="Kenali tim di balik UpvcPro Indonesia. Konsultan UPVC berpengalaman sejak 2015 dengan 500+ proyek selesai."
+>
+  <div class="page-hero">
+    <div class="container page-hero__inner">
+      <span class="page-hero__label">Tentang Kami</span>
+      <h1 class="page-hero__title">Konsultan, Bukan Sekadar Penjual</h1>
+      <p class="page-hero__sub">
+        Berdiri sejak {site.established}, kami percaya kepercayaan dibangun
+        lewat tindakan — bukan klaim.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container about">
+      <div class="about__story">
+        <h2>Mengapa Kami Ada</h2>
+        <p>
+          Kami berdiri karena frustrasi yang sama yang dialami banyak pemilik rumah:
+          vendor yang menjanjikan harga murah tapi menyembunyikan biaya tersembunyi,
+          garansi lisan yang tidak bisa diklaim, dan pemasangan yang asal jadi.
+        </p>
+        <p>
+          Kami membangun UpvcPro dengan satu prinsip sederhana: <strong>buktikan
+          dengan tindakan, bukan klaim.</strong> Kami datang ke lokasi sebelum
+          ada komitmen. Kami tulis garansi di kontrak. Kami kasih RAB yang
+          bisa Anda bandingkan.
+        </p>
+        <p>
+          Hasilnya? {site.projectCount} keluarga yang kembali percaya pada
+          industri ini — dan {site.googleRating} bintang di Google yang bukan
+          kami yang minta.
+        </p>
+      </div>
+
+      <div class="about__values">
+        <h2>Nilai yang Kami Pegang</h2>
+        <div class="about__values-grid">
+          {[
+            { icon: '🔍', title: 'Buktikan, jangan klaim', desc: 'Kami tidak pakai kata "terpercaya". Kami datang ukur sendiri sebelum ada komitmen.' },
+            { icon: '💬', title: 'Transparan soal harga', desc: 'RAB kami rinci per item. Anda tahu persis apa yang dibayar.' },
+            { icon: '📚', title: 'Edukatif', desc: 'Kami bantu Anda paham sebelum beli. Blog kami bukan marketing — itu pengetahuan nyata.' },
+            { icon: '🤝', title: 'Tanpa tekanan', desc: 'Tidak ada tenaga penjual yang mengejar. Anda bebas memutuskan kapanpun.' },
+          ].map(v => (
+            <div class="about__value-card">
+              <span class="about__value-icon">{v.icon}</span>
+              <h3 class="about__value-title">{v.title}</h3>
+              <p class="about__value-desc">{v.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="about__cta">
+        <p>Ingin kenal kami lebih dekat? Ajak ngobrol — tidak ada salahnya bertanya.</p>
+        <a href={waLinks.homepage} target="_blank" rel="noopener noreferrer" class="about__cta-btn">
+          Chat WhatsApp Sekarang
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { background: var(--primary); padding: 56px 0 48px; }
+  .page-hero__inner { text-align: center; }
+  .page-hero__label {
+    display: inline-block; font-size: 0.72rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .08em;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .page-hero__title { color: var(--white); margin-bottom: 14px; }
+  .page-hero__sub {
+    color: var(--accent-light); font-size: 1rem;
+    max-width: 520px; margin-inline: auto; line-height: 1.7;
+  }
+
+  .about { display: flex; flex-direction: column; gap: 56px; }
+
+  .about__story h2, .about__values h2 { margin-bottom: 20px; }
+  .about__story p { color: var(--text-muted); line-height: 1.75; margin-bottom: 14px; }
+  .about__story strong { color: var(--primary); }
+
+  .about__values-grid {
+    display: grid; grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .about__value-card {
+    background: var(--bg); border-radius: var(--r-lg);
+    padding: 24px; display: flex; flex-direction: column; gap: 8px;
+  }
+
+  .about__value-icon { font-size: 1.6rem; }
+  .about__value-title { font-size: 0.92rem; font-weight: 600; color: var(--primary); }
+  .about__value-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.65; }
+
+  .about__cta {
+    text-align: center;
+    padding: 40px 24px;
+    background: var(--bg);
+    border-radius: var(--r-xl);
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+
+  .about__cta p { color: var(--text-muted); font-size: 1rem; }
+
+  .about__cta-btn {
+    display: inline-block; padding: 13px 28px;
+    background: #25D366; color: var(--white);
+    border-radius: var(--r-md); font-weight: 600; font-size: 0.95rem;
+    transition: all var(--transition);
+  }
+  .about__cta-btn:hover { background: #1ebe5d; color: var(--white); transform: translateY(-1px); }
+
+  @media (min-width: 600px) { .about__values-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>

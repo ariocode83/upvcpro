@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, getEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map(post => ({ params: { slug: post.slug } }));
+}
+
+const { slug } = Astro.params;
+const post = await getEntry('blog', slug);
+if (!post) return Astro.redirect('/blog');
+
+const { Content } = await post.render();
+---
+
+<BaseLayout
+  title={`${post.data.title} — UpvcPro Indonesia`}
+  description={post.data.description}
+>
+  <article class="article">
+    <header class="article__header">
+      <div class="container article__header-inner">
+        <span class="article__cat">{post.data.category}</span>
+        <h1 class="article__title">{post.data.title}</h1>
+        <p class="article__desc">{post.data.description}</p>
+        <div class="article__meta">
+          <span>{post.data.readTime}</span>
+          <span>·</span>
+          <span>{post.data.publishDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="container article__body">
+      <div class="prose">
+        <Content />
+      </div>
+
+      <aside class="article__sidebar">
+        <div class="article__cta-box">
+          <p class="article__cta-title">Sudah siap konsultasi?</p>
+          <p class="article__cta-text">
+            Survey & RAB gratis ke lokasi Anda. Tanpa komitmen di awal.
+          </p>
+          <a href="/konsultasi" class="article__cta-btn">Jadwalkan Survey →</a>
+        </div>
+        <a href="/kalkulator" class="article__tool-link">
+          🧮 Hitung estimasi biaya dulu
+        </a>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article__header { background: var(--primary); padding: 56px 0 48px; }
+  .article__header-inner { max-width: 720px; }
+
+  .article__cat {
+    display: inline-block; font-size: 0.68rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .06em;
+    color: var(--accent); background: rgba(106,174,198,.15);
+    padding: 4px 12px; border-radius: 50px; margin-bottom: 16px;
+  }
+
+  .article__title { color: var(--white); margin-bottom: 14px; }
+
+  .article__desc { color: var(--accent-light); font-size: 1rem; line-height: 1.7; margin-bottom: 16px; }
+
+  .article__meta {
+    display: flex; gap: 8px; font-size: 0.78rem; color: var(--text-subtle);
+  }
+
+  .article__body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-top: 48px;
+    padding-bottom: 72px;
+    align-items: start;
+  }
+
+  /* Prose styles */
+  .prose { max-width: 720px; }
+  .prose :global(h2) { margin: 32px 0 12px; }
+  .prose :global(h3) { margin: 24px 0 10px; }
+  .prose :global(p) { margin-bottom: 16px; color: var(--text-muted); line-height: 1.75; }
+  .prose :global(ul), .prose :global(ol) {
+    margin: 0 0 16px 20px; color: var(--text-muted);
+  }
+  .prose :global(li) { list-style: disc; margin-bottom: 6px; line-height: 1.65; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+  .prose :global(th), .prose :global(td) {
+    padding: 10px 14px; border: 1px solid var(--light); font-size: 0.88rem;
+  }
+  .prose :global(th) { background: var(--bg); font-weight: 600; color: var(--primary); }
+  .prose :global(strong) { color: var(--primary); }
+  .prose :global(hr) { border: none; border-top: 1px solid var(--light); margin: 32px 0; }
+
+  /* Sidebar */
+  .article__cta-box {
+    background: var(--bg); border-radius: var(--r-lg); padding: 24px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .article__cta-title { font-size: 0.9rem; font-weight: 600; color: var(--primary); }
+  .article__cta-text { font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; }
+  .article__cta-btn {
+    display: block; padding: 10px 16px; background: var(--primary);
+    color: var(--white); border-radius: var(--r-md); font-size: 0.85rem;
+    font-weight: 600; text-align: center;
+    transition: background var(--transition);
+  }
+  .article__cta-btn:hover { background: var(--primary-dark); color: var(--white); }
+
+  .article__tool-link {
+    display: block; margin-top: 12px; padding: 12px 16px;
+    background: var(--white); border: 1.5px solid var(--light);
+    border-radius: var(--r-md); font-size: 0.85rem;
+    color: var(--brand); font-weight: 500; text-align: center;
+    transition: border-color var(--transition), color var(--transition);
+  }
+  .article__tool-link:hover { border-color: var(--brand); color: var(--primary); }
+
+  @media (min-width: 1100px) {
+    .article__body { grid-template-columns: 1fr 280px; }
+    .article__sidebar { position: sticky; top: 80px; }
+  }
+</style>

@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('blog');
+const sorted = posts.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+
+const catLabels: Record<string, string> = {
+  panduan: 'Panduan',
+  harga: 'Harga',
+  tips: 'Tips',
+  portofolio: 'Portofolio',
+};
+---
+
+<BaseLayout
+  title="Blog & Panduan UPVC — UpvcPro Indonesia"
+  description="Panduan jujur sebelum beli UPVC. Perbandingan material, harga, dan tips memilih."
+>
+  <div class="page-hero">
+    <div class="container page-hero__inner">
+      <span class="page-hero__label">Blog & Panduan</span>
+      <h1 class="page-hero__title">Baca Dulu Sebelum Beli</h1>
+      <p class="page-hero__sub">
+        Kami percaya pembeli yang paham adalah pelanggan terbaik.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="blog-grid">
+        {sorted.map(post => (
+          <a href={`/blog/${post.slug}`} class="blog-card">
+            <div class="blog-card__img" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <div class="blog-card__body">
+              <div class="blog-card__top">
+                <span class="blog-card__cat">{catLabels[post.data.category]}</span>
+                {post.data.featured && <span class="blog-card__featured">Pilihan Editor</span>}
+              </div>
+              <h2 class="blog-card__title">{post.data.title}</h2>
+              <p class="blog-card__desc">{post.data.description}</p>
+              <div class="blog-card__foot">
+                <span class="blog-card__time">{post.data.readTime}</span>
+                <span class="blog-card__date">
+                  {post.data.publishDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { background: var(--primary); padding: 56px 0 48px; }
+  .page-hero__inner { text-align: center; }
+  .page-hero__label {
+    display: inline-block; font-size: 0.72rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .08em;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .page-hero__title { color: var(--white); margin-bottom: 14px; }
+  .page-hero__sub { color: var(--accent-light); font-size: 1rem; line-height: 1.7; }
+
+  .blog-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+
+  .blog-card {
+    background: var(--white); border: 1px solid var(--light);
+    border-radius: var(--r-lg); overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--transition), transform var(--transition);
+    text-decoration: none;
+  }
+  .blog-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+  .blog-card__img {
+    padding: 32px; background: var(--bg);
+    display: flex; align-items: center; justify-content: center; color: var(--brand);
+  }
+
+  .blog-card__body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+
+  .blog-card__top { display: flex; align-items: center; gap: 8px; }
+
+  .blog-card__cat {
+    font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--brand);
+    background: var(--light); padding: 3px 10px; border-radius: 50px;
+  }
+
+  .blog-card__featured {
+    font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--warning);
+    background: #fef9c3; padding: 3px 10px; border-radius: 50px;
+  }
+
+  .blog-card__title { font-size: 0.95rem; color: var(--primary); font-weight: 600; line-height: 1.4; }
+
+  .blog-card__desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; flex: 1; }
+
+  .blog-card__foot {
+    display: flex; justify-content: space-between;
+    font-size: 0.72rem; color: var(--text-subtle);
+    padding-top: 10px; border-top: 1px solid var(--light);
+  }
+
+  @media (min-width: 600px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .blog-grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

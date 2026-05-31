@@ -1,0 +1,80 @@
+---
+import { site } from '../../data/site';
+
+const stats = [
+  { value: site.projectCount, label: 'Keluarga yang sudah nyaman' },
+  { value: `${site.warrantyYears} th`, label: 'Garansi profil tertulis di kontrak' },
+  { value: `${site.googleRating} ★`, label: 'Rating Google per Mei 2025' },
+  { value: '±1 mm', label: 'Toleransi presisi fabrikasi kami' },
+];
+---
+
+<div class="stats-bar">
+  <div class="container stats-bar__inner">
+    {stats.map(({ value, label }) => (
+      <div class="stats-bar__item">
+        <span class="stats-bar__value">{value}</span>
+        <span class="stats-bar__label">{label}</span>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .stats-bar {
+    background: var(--white);
+    border-top: 1px solid var(--light);
+    border-bottom: 1px solid var(--light);
+  }
+
+  .stats-bar__inner {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-bar__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 28px 16px;
+    gap: 6px;
+    border-right: 1px solid var(--light);
+    border-bottom: 1px solid var(--light);
+  }
+
+  .stats-bar__item:nth-child(2n) {
+    border-right: none;
+  }
+
+  .stats-bar__value {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    color: var(--primary);
+    line-height: 1;
+  }
+
+  .stats-bar__label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    max-width: 140px;
+  }
+
+  @media (min-width: 900px) {
+    .stats-bar__inner {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stats-bar__item {
+      border-bottom: none;
+    }
+
+    .stats-bar__item:nth-child(2n) {
+      border-right: 1px solid var(--light);
+    }
+
+    .stats-bar__item:last-child {
+      border-right: none;
+    }
+  }
+</style>

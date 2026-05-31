@@ -1,0 +1,126 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const testimonials = [
+  {
+    name: 'Budi Santoso',
+    location: 'Jakarta Selatan',
+    rating: 5,
+    text: 'Prosesnya transparan banget. Dari awal survey sampai selesai pasang, tidak ada biaya tambahan di luar RAB. Hasilnya rapih dan kedap suara sesuai ekspektasi.',
+    product: 'Pintu & Jendela Casement',
+  },
+  {
+    name: 'Dewi Rahayu',
+    location: 'Tangerang',
+    rating: 5,
+    text: 'Sudah 2 tahun dipasang, tidak ada masalah sama sekali. Rumah jadi lebih adem dan tagihan listrik turun lumayan karena AC tidak perlu sekencang dulu.',
+    product: 'Jendela UPVC Full Rumah',
+  },
+  {
+    name: 'Andi Wijaya',
+    location: 'Bekasi',
+    rating: 5,
+    text: 'Tim surveynya profesional dan tidak memaksa. Saya bandingkan dengan 3 vendor lain, UpvcPro yang paling jujur soal harga dan paling detail penjelasannya.',
+    product: 'Partisi & Pintu Kantor',
+  },
+];
+---
+
+<section class="section">
+  <div class="container">
+    <SectionHeader
+      label="Testimoni"
+      title="Kata mereka, bukan kata kami"
+      subtitle="Cerita dari keluarga yang sudah merasakan manfaatnya."
+    />
+
+    <div class="testi__grid">
+      {testimonials.map(({ name, location, rating, text, product }) => (
+        <div class="testi-card">
+          <div class="testi-card__stars" aria-label={`${rating} bintang`}>
+            {'★'.repeat(rating)}
+          </div>
+          <p class="testi-card__text">"{text}"</p>
+          <div class="testi-card__footer">
+            <div class="testi-card__avatar" aria-hidden="true">
+              {name.charAt(0)}
+            </div>
+            <div>
+              <p class="testi-card__name">{name}</p>
+              <p class="testi-card__meta">{location} · {product}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .testi__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .testi-card {
+    background: var(--bg);
+    border: 1px solid var(--light);
+    border-radius: var(--r-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .testi-card__stars {
+    color: #F59E0B;
+    font-size: 1rem;
+    letter-spacing: 2px;
+  }
+
+  .testi-card__text {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    flex: 1;
+    font-style: italic;
+  }
+
+  .testi-card__footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--light);
+  }
+
+  .testi-card__avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .testi-card__name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .testi-card__meta {
+    font-size: 0.75rem;
+    color: var(--text-subtle);
+  }
+
+  @media (min-width: 900px) {
+    .testi__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const benefits = [
+  {
+    icon: '🌡️',
+    title: 'Insulasi Termal',
+    desc: 'Profil multi-chamber UPVC menahan panas lebih baik dari aluminium. Ruangan lebih sejuk, tagihan AC lebih ringan.',
+  },
+  {
+    icon: '🔇',
+    title: 'Peredaman Suara',
+    desc: 'Kaca double 8mm mampu meredam kebisingan hingga 42 dB — setara perpustakaan dari jalan raya.',
+  },
+  {
+    icon: '💧',
+    title: 'Anti Karat & Korosi',
+    desc: 'UPVC tidak berkarat, tidak lapuk, dan tidak perlu dicat ulang. Cocok untuk iklim tropis Indonesia.',
+  },
+  {
+    icon: '🔒',
+    title: 'Keamanan Berlapis',
+    desc: 'Sistem kunci multi-point dan profil yang tidak bisa dibengkokkan memberikan keamanan ekstra.',
+  },
+  {
+    icon: '✍️',
+    title: 'Garansi Tertulis 10 Tahun*',
+    desc: 'Bukan janji lisan. Garansi profil UPVC kami tercantum di dokumen kontrak yang Anda pegang.',
+  },
+  {
+    icon: '📐',
+    title: 'Custom Sesuai Ukuran',
+    desc: 'Setiap unit difabrikasi sesuai dimensi aktual hasil ukur di lokasi. Toleransi ±1 mm.',
+  },
+];
+---
+
+<section class="section section-alt" id="layanan">
+  <div class="container">
+    <SectionHeader
+      label="Keunggulan"
+      title="Mengapa UPVC Pilihan Cerdas?"
+      subtitle="Investasi sekali, menikmati manfaatnya selama puluhan tahun."
+    />
+
+    <div class="benefits__grid">
+      {benefits.map(({ icon, title, desc }) => (
+        <div class="benefit-card">
+          <span class="benefit-card__icon">{icon}</span>
+          <h3 class="benefit-card__title">{title}</h3>
+          <p class="benefit-card__desc">{desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .benefits__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .benefit-card {
+    background: var(--white);
+    border-radius: var(--r-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .benefit-card__icon {
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+
+  .benefit-card__title {
+    font-size: 0.92rem;
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .benefit-card__desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  @media (min-width: 600px) {
+    .benefits__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1100px) {
+    .benefits__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
